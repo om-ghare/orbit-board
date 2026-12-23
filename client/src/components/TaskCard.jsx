@@ -8,12 +8,37 @@ function getInitials(name) {
     .join("");
 }
 
-export default function TaskCard({ task, onOpen, index = 0 }) {
+function getDueDateInfo(dueDate, status) {
+  if (!dueDate) return null;
+  const date = dueDate.slice(0, 10);
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+  const isOverdue = status !== "done" && date < today;
+  const label = new Date(`${date}T00:00:00`).toLocaleDateString("en", {
+    month: "short",
+    day: "numeric",
+  });
+  return { label, isOverdue };
+}
+
+export default function TaskCard({ task, onOpen, onDragEnd, index = 0 }) {
+  const dueDate = getDueDateInfo(task.dueDate, task.status);
+
   return (
     <button
       type="button"
       className="task-card"
       onClick={() => onOpen(task)}
+      draggable="true"
+      onDragStart={(event) => {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", task._id);
+      }}
+      onDragEnd={onDragEnd}
       style={{ "--card-index": index }}
       aria-label={`Open task: ${task.title}`}
     >
@@ -25,6 +50,17 @@ export default function TaskCard({ task, onOpen, index = 0 }) {
       </span>
       <span className="task-card-title">{task.title}</span>
       {task.description && <span className="task-card-description">{task.description}</span>}
+      {task.labels?.length > 0 && (
+        <span className="task-labels">
+          {task.labels.slice(0, 3).map((label) => <span className="task-label" key={label}>{label}</span>)}
+          {task.labels.length > 3 && <span className="task-label-extra">+{task.labels.length - 3}</span>}
+        </span>
+      )}
+      {dueDate && (
+        <span className={`task-due-date ${dueDate.isOverdue ? "overdue" : ""}`}>
+          <span aria-hidden="true">◷</span> {dueDate.isOverdue ? "Overdue" : "Due"} {dueDate.label}
+        </span>
+      )}
       <span className="task-card-divider" />
       <span className="task-card-bottom">
         <span className="assignee-wrap">

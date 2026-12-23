@@ -7,8 +7,11 @@ moving tasks through their lifecycle, and tracking progress at a glance.
 ## Features
 
 - Create, view, search, and delete projects
-- Add tasks with titles, descriptions, priority, and assignee
+- Edit task details, set due dates, and add labels
 - Move tasks between Todo, In Progress, and Done
+- Drag tasks between board columns
+- Sort and filter tasks, and save views in the current browser
+- Review task activity history
 - Add comments to tasks
 - Search projects and tasks
 - View project and task totals
@@ -50,10 +53,9 @@ React client -> Axios -> Express routes -> Mongoose -> MongoDB
 ```powershell
 cd server
 npm install
-Copy-Item .env.example .env
 ```
 
-Set `MONGO_URI` and optionally `PORT` in `server/.env`:
+Create `server/.env` and set `MONGO_URI` and optionally `PORT`:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
@@ -89,7 +91,7 @@ The frontend runs at `http://localhost:5173`.
 | DELETE | `/api/projects/:id` | Delete a project |
 | GET | `/api/tasks/:projectId` | List tasks for a project |
 | POST | `/api/tasks` | Create a task |
-| PUT | `/api/tasks/:id` | Update task data or status |
+| PUT | `/api/tasks/:id` | Update task fields |
 | DELETE | `/api/tasks/:id` | Delete a task |
 | POST | `/api/tasks/:id/comments` | Add a comment |
 
