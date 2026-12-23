@@ -146,6 +146,12 @@ summary:focus-visible {
   font-weight: 600;
 }
 
+.avatar-wrap {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+}
+
 .profile-avatar {
   display: grid;
   width: 32px;
@@ -160,10 +166,12 @@ summary:focus-visible {
 }
 
 .profile-status {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
   width: 7px;
   height: 7px;
-  margin-right: -6px;
-  align-self: flex-end;
   border: 1.5px solid white;
   border-radius: 50%;
   background: #62cba5;
@@ -816,17 +824,6 @@ summary:focus-visible {
 
 .create-button {
   width: 100%;
-}
-
-.create-hint {
-  margin-top: 15px;
-  color: #aaa7b7;
-  font-size: 9px;
-}
-
-.create-hint span {
-  margin-right: 4px;
-  color: #a088f3;
 }
 
 .empty-projects,
