@@ -1,10 +1,10 @@
-# Orbit
+# Orbit. 🪐 — make room for your best work
 
 Orbit is a focused project and task management workspace built with the MERN
 stack. It provides a responsive Kanban-style board for organizing projects,
 moving tasks through their lifecycle, and tracking progress at a glance.
 
-## Features
+## Features ✨
 
 - Create, view, search, and delete projects
 - Edit task details, set due dates, and add labels
@@ -18,14 +18,14 @@ moving tasks through their lifecycle, and tracking progress at a glance.
 - Responsive interface with frontend validation and error feedback
 - REST API validation and centralized backend error handling
 
-## Technologies
+## Technologies 🛠️
 
 - **Frontend:** React.js, Vite, Axios
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB, Mongoose
 - **Development:** npm
 
-## Application Architecture
+## Application Architecture 🏗️
 
 ```text
 task-tracker/
@@ -40,7 +40,7 @@ tasks are stored in separate MongoDB collections and linked by `projectId`.
 React client -> Axios -> Express routes -> Mongoose -> MongoDB
 ```
 
-## Setup
+## Setup ⚙️
 
 ### Prerequisites
 
@@ -80,11 +80,11 @@ npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`.
-For local development, the API defaults to `http://localhost:5000/api`. In
-production, set `VITE_API_URL` to the backend API base URL.
+The frontend runs at `http://localhost:5173`. For local development, the API
+defaults to `http://localhost:5000/api`. In production, set `VITE_API_URL` to
+the backend API base URL.
 
-### Deployment configuration
+### Deployment configuration 🚀
 
 - Deploy the `server` directory to Render and configure its `MONGO_URI`
   environment variable.
@@ -97,7 +97,7 @@ production, set `VITE_API_URL` to the backend API base URL.
 Do not use `localhost` for the deployed API URL. In a visitor's browser,
 `localhost` refers to that visitor's own device, not the Render service.
 
-## API Overview
+## API Overview 📡
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ Do not use `localhost` for the deployed API URL. In a visitor's browser,
 | DELETE | `/api/tasks/:id` | Delete a task |
 | POST | `/api/tasks/:id/comments` | Add a comment |
 
-## Screenshots and Demo
+## Screenshots and Demo 📸
 
 ### Project overview
 
@@ -147,6 +147,10 @@ Do not use `localhost` for the deployed API URL. In a visitor's browser,
 ## Known Limitations
 
 - No user authentication or authorization
-- Tasks do not support drag-and-drop; status is changed through the task UI
 - No pagination
 - No real-time synchronization across browser tabs
+
+## Contributing
+
+Feel free to fork the repo, suggest improvements via issues, and open pull
+requests!
