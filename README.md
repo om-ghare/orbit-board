@@ -95,11 +95,8 @@ The frontend runs at `http://localhost:5173`.
 
 ## Screenshots and Demo
 
-Screenshots and a short demonstration will be added later.
 
 ## AI Development Experience
-
-Code0 was used for focused technical implementation and review work:
 
 1. **Mongoose relationship design:** Asked Code0 to explain how `Project.js`
    and `Task.js` should be linked, then verified the `projectId` reference
