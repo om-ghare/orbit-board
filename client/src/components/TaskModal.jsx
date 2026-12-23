@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import api from "../api";
 
 const STATUSES = [
@@ -67,7 +68,7 @@ export default function TaskModal({ task, onClose, onUpdated, onDeleted }) {
     }
   }
 
-  return (
+  return createPortal(
     <div className="modal-overlay" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose();
     }}>
@@ -134,6 +135,7 @@ export default function TaskModal({ task, onClose, onUpdated, onDeleted }) {
           <button type="button" className="modal-done-button" onClick={onClose}>Done <span aria-hidden="true">✓</span></button>
         </div>
       </section>
-    </div>
+    </div>,
+    document.body
   );
 }
