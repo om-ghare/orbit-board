@@ -112,6 +112,17 @@ Do not use `localhost` for the deployed API URL. In a visitor's browser,
 
 ## Screenshots and Demo
 
+### Project overview
+
+![Orbit project overview](client/src/assets/home-screen.png)
+
+### Project board
+
+![Orbit project board](client/src/assets/board-page.png)
+
+### Task details
+
+![Orbit task details](client/src/assets/task-box.png)
 
 ## AI Development Experience
 
