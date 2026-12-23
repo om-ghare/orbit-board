@@ -200,7 +200,6 @@ export default function ProjectList({ onOpenProject }) {
               Create project <span aria-hidden="true">↗</span>
             </button>
           </form>
-          <div className="create-hint"><span>✦</span> Small steps add up to big things.</div>
         </aside>
       </div>
     </section>
