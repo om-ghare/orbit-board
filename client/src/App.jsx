@@ -29,8 +29,10 @@ export default function App() {
         </div>
 
         <div className="header-profile" aria-label="Your workspace">
-          <span className="profile-status" />
-          <span className="profile-avatar">O</span>
+          <span className="avatar-wrap">
+            <span className="profile-status" aria-hidden="true" />
+            <span className="profile-avatar">O</span>
+          </span>
           <span className="profile-name">My workspace</span>
         </div>
       </header>
