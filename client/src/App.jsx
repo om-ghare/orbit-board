@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logo from "./assets/orbit-logo.png";
 import ProjectList from "./components/ProjectList";
 import ProjectBoard from "./components/ProjectBoard";
 
@@ -17,9 +18,7 @@ export default function App() {
           }}
           aria-label="Orbit home"
         >
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-          </span>
+          <img className="brand-logo" src={logo} alt="" aria-hidden="true" width="34" height="34" />
           <span>orbit<span className="brand-period">.</span></span>
         </a>
 
