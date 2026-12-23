@@ -81,6 +81,21 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:5173`.
+For local development, the API defaults to `http://localhost:5000/api`. In
+production, set `VITE_API_URL` to the backend API base URL.
+
+### Deployment configuration
+
+- Deploy the `server` directory to Render and configure its `MONGO_URI`
+  environment variable.
+- In Vercel, add `VITE_API_URL` for the frontend deployment. Set its value to
+  your Render service URL followed by `/api`, for example
+  `https://your-service.onrender.com/api`.
+- Redeploy the Vercel project after adding or changing the variable. Vite
+  embeds `VITE_` variables into the frontend at build time.
+
+Do not use `localhost` for the deployed API URL. In a visitor's browser,
+`localhost` refers to that visitor's own device, not the Render service.
 
 ## API Overview
 
